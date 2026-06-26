@@ -1,0 +1,33 @@
+services:
+
+  aeronuk-notification:
+    build: .
+    container_name: aeronuk-notification
+    ports:
+      - "3001:3001"
+    depends_on:
+      - notification-db
+    environment:
+      MONGODB_URI: mongodb://notification-db:27017/notification
+      RABBITMQ_HOST: aeronuk-rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USER: aeronuk
+      RABBITMQ_PASSWORD: aeronuk
+    networks:
+      - aeronuk-network
+
+  notification-db:
+    image: mongo:7
+    container_name: aeronuk-notification-db
+    volumes:
+      - notification_mongo_data:/data/db
+    networks:
+      - aeronuk-network
+
+volumes:
+  notification_mongo_data:
+
+networks:
+  aeronuk-network:
+    name: aeronuk-network
+    driver: bridge
