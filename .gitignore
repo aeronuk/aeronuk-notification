@@ -1,4 +1,7 @@
 .env
 /target/
 /out/
-.DS_Store.worktrees
+.DS_Store
+/.worktrees
+.idea/
+*.iml
