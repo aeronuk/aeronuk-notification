@@ -75,6 +75,7 @@ class NotificationServiceTest extends AbstractIntegrationTest {
         List<Notification> all = notificationRepository.findAll();
         assertThat(all).hasSize(1);
         assertThat(all.get(0).getType()).isEqualTo("PAYMENT_FAILED");
+        assertThat(all.get(0).getBookingCode()).isEqualTo("AX3KF7AB");
     }
 
     @Test
